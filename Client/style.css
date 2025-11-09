@@ -1,0 +1,271 @@
+/* Custom Styles */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding-top: 80px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.hero-food-img {
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Menu specific styles */
+.menu-item-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.menu-item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.menu-category-header {
+    background: linear-gradient(135deg, #ffc107, #ffb300);
+    color: white;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Account page styles */
+.profile-card {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffc107;
+}
+
+/* Search page styles */
+.search-container {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.search-input {
+    border-radius: 25px;
+    border: 2px solid #dee2e6;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+}
+
+.search-input:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+/* Offers page styles */
+.offer-card {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.offer-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+}
+
+/* Contact page styles */
+.contact-form {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.contact-info-card {
+    background: linear-gradient(135deg, #343a40, #495057);
+    color: white;
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+/* About page styles */
+.about-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+    color: white;
+}
+
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        background-attachment: scroll;
+        padding-top: 100px;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Animation classes */
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+ body {
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      margin-top: 100px;
+      margin-bottom: 50px;
+    }
+    .signup-card {
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .signup-left {
+      background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+    }
+    .form-control {
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .btn-custom {
+      background-color: #ffc107;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .btn-custom:hover {
+      background-color: #e0a800;
+    }
+     body {
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      margin-top: 100px;
+      margin-bottom: 50px;
+    }
+    .signin-card {
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .signin-left {
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+    }
+    .form-control {
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .btn-custom {
+      background-color: #ffc107;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .btn-custom:hover {
+      background-color: #e0a800;
+    }
+     body {
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      margin-top: 100px;
+      margin-bottom: 50px;
+    }
+    .signin-card {
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .signin-left {
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+    }
+    .form-control {
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .btn-custom {
+      background-color: #ffc107;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .btn-custom:hover {
+      background-color: #e0a800;
+    }

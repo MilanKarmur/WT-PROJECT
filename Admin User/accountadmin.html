@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodAdmin - Account Settings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ===== Sidebar ===== */
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1b0e07, #3b1f0f);
+      color: #f5ebe0;
+      box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+    }
+    .sidebar .brand-section {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      background: #ff6b00;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+    .brand-icon i {
+      color: white;
+      font-size: 1.5rem;
+    }
+    .sidebar .nav-link {
+      color: rgba(245, 235, 224, 0.85);
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .sidebar .nav-link:hover {
+      background: rgba(255, 107, 0, 0.25);
+      color: #fff;
+    }
+    .sidebar .nav-link.active {
+      background: #ff6b00;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4);
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    .user-section {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .user-section .fw-bold {
+      color: #ffb98a;
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      background: #f8f4f0;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #3b1f0f;
+    }
+
+    /* ===== Cards ===== */
+    .info-card {
+      border: none;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Centered Profile Section */
+    .info-card.text-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #ff6b00;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 15px auto;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #3b1f0f;
+    }
+    .btn-warning {
+      background: #ff6b00;
+      border: none;
+    }
+    .btn-warning:hover {
+      background: #e65c00;
+    }
+    .btn-outline-primary:hover {
+      background: #0d6efd;
+      color: white;
+    }
+    .btn-outline-danger:hover {
+      background: #dc3545;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <aside class="sidebar" style="width: 250px;">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h5 class="fw-bold">Taste Bite</h5>
+        <small>Admin</small>
+      </div>
+
+      <nav class="py-4 flex-grow-1">
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="Homeadmin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menuadmin.html"><i class="fas fa-utensils"></i> Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutadmin.html"><i class="fas fa-info-circle"></i> About</a></li>
+          <li class="nav-item"><a class="nav-link" href="searchadmin.html"><i class="fas fa-search"></i> Search</a></li>
+          <li class="nav-item"><a class="nav-link active" href="accountadmin.html"><i class="fas fa-user"></i> Account</a></li>
+          <li class="nav-item"><a class="nav-link" href="signupadmin.html"><i class="fas fa-user-plus"></i> Signup</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-section">
+        <small>Logged in as</small><br>
+        <span class="fw-bold">Admin User</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+      <div class="container-fluid">
+        <h1 class="fw-bold mb-1">Account Settings</h1>
+        <p class="text-muted mb-4">Manage your admin profile and security</p>
+
+        <div class="row g-4">
+          <!-- Profile Card -->
+          <div class="col-md-4">
+            <div class="card info-card text-center p-4">
+              <img src="https://ui-avatars.com/api/?name=Admin+User&size=128&background=ff6b00&color=fff" class="profile-avatar" alt="Admin">
+              <h5 class="fw-bold mb-1">Admin User</h5>
+              <p class="text-muted mb-3">admin@foodadmin.com</p>
+              <button class="btn btn-warning w-100 mb-2"><i class="fas fa-camera me-2"></i> Change Photo</button>
+              <button class="btn btn-outline-danger w-100"><i class="fas fa-trash me-2"></i> Remove Photo</button>
+
+              <hr class="my-4 w-100">
+              <div class="text-start w-100">
+                <h6 class="fw-bold mb-3">Account Status</h6>
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="text-muted">Role:</span>
+                  <span class="badge bg-warning text-dark">Super Admin</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span class="text-muted">Status:</span>
+                  <span class="badge bg-success">Active</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Member Since:</span>
+                  <span>Jan 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Section -->
+          <div class="col-md-8">
+            <!-- Profile Form -->
+            <div class="card info-card p-4 mb-4">
+              <h5 class="fw-bold mb-3"><i class="fas fa-user-edit me-2 text-warning"></i> Profile Information</h5>
+              <form>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" class="form-control" value="Admin">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" class="form-control" value="User">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" value="admin@foodadmin.com">
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" value="+91 12121-66266">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-control" value="123 street food">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-warning"><i class="fas fa-save me-2"></i> Save Changes</button>
+              </form>
+            </div>
+
+            <!-- Password Change -->
+            <div class="card info-card p-4 mb-4">
+              <h5 class="fw-bold mb-3"><i class="fas fa-lock me-2 text-primary"></i> Change Password</h5>
+              <form>
+                <div class="mb-3">
+                  <label class="form-label">Current Password</label>
+                  <input type="password" class="form-control" placeholder="Enter current password">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">New Password</label>
+                  <input type="password" class="form-control" placeholder="Enter new password">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Confirm New Password</label>
+                  <input type="password" class="form-control" placeholder="Confirm new password">
+                </div>
+                <button class="btn btn-primary"><i class="fas fa-key me-2"></i> Update Password</button>
+              </form>
+            </div>
+
+            <!-- Permissions -->
+            <div class="card info-card p-4">
+              <h5 class="fw-bold mb-3"><i class="fas fa-shield-alt me-2 text-success"></i> Roles & Permissions</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" checked>
+                    <label class="form-check-label"><strong>Manage Menu</strong><br><small class="text-muted">Add, edit, delete menu items</small></label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" checked>
+                    <label class="form-check-label"><strong>Manage Orders</strong><br><small class="text-muted">View and process orders</small></label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" checked>
+                    <label class="form-check-label"><strong>Manage Users</strong><br><small class="text-muted">Edit or remove users</small></label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" checked>
+                    <label class="form-check-label"><strong>View Reports</strong><br><small class="text-muted">Access analytics</small></label>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success mt-3"><i class="fas fa-check me-2"></i> Update Permissions</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

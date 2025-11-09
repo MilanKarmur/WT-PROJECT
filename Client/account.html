@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TasteBite - My Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-utensils me-2"></i>TasteBite
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="offers.html">Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="search.html">Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="account.html">Account</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="signup.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-warning py-5 mt-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold text-dark">My Account</h1>
+            <p class="lead text-dark">Manage your profile and order history</p>
+        </div>
+    </section>
+
+    <!-- Account Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Profile Card -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card profile-card">
+                        <div class="card-body text-center p-4">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Profile" class="profile-avatar mb-3">
+                            <h4 class="fw-bold">Rohit Sharma</h4>
+                            <p class="text-muted mb-3">rohit@email.com</p>
+                            <p class="text-muted mb-4">
+                                <i class="fas fa-map-marker-alt me-2"></i>
+                                Madhapar,Rajkot
+                            </p>
+                            <button class="btn btn-warning w-100 mb-2">Edit Profile</button>
+                            <button class="btn btn-outline-secondary w-100">Change Password</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Details -->
+                <div class="col-lg-8">
+                    <!-- Stats Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-shopping-bag fa-2x text-warning mb-2"></i>
+                                    <h5 class="fw-bold">18</h5>
+                                    <p class="text-muted mb-0">Total Orders</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-rupee-sign fa-2x text-success mb-2"></i>
+                                    <h5 class="fw-bold">₹16,450</h5>
+                                    <p class="text-muted mb-0">Total Spent</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                                    <h5 class="fw-bold">Gold</h5>
+                                    <p class="text-muted mb-0">Member Status</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0 text-dark fw-bold">Recent Orders</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3 pb-3 border-bottom">
+                                <div class="col-md-2">
+                                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pizza" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold mb-1">Order #12345</h6>
+                                    <p class="text-muted mb-1">Margherita Pizza, Caesar Salad</p>
+                                    <small class="text-muted">March 15, 2024</small>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="badge bg-success">Delivered</span>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <h6 class="fw-bold text-warning">₹788</h6>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3 pb-3 border-bottom">
+                                <div class="col-md-2">
+                                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Burger" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold mb-1">Order #12344</h6>
+                                    <p class="text-muted mb-1">Chicken Deluxe, Freshly brewed arabica coffee</p>
+                                    <small class="text-muted">March 12, 2024</small>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="badge bg-success">Delivered</span>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <h6 class="fw-bold text-warning">₹998</h6>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3 pb-3 border-bottom">
+                                <div class="col-md-2">
+                                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Salad" class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold mb-1">Order #12343</h6>
+                                    <p class="text-muted mb-1">Greek Salad, Orange Juice</p>
+                                    <small class="text-muted">March 10, 2024</small>
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="badge bg-warning text-dark">In Transit</span>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <h6 class="fw-bold text-warning">₹478</h6>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button class="btn btn-outline-warning">View All Orders</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Items -->
+                    <div class="card border-0 shadow-sm mt-4">
+                        <div class="card-header bg-warning">
+                            <h5 class="mb-0 text-dark fw-bold">Favorite Items</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="card border-0 bg-light">
+                                        <div class="card-body text-center p-3">
+                                            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pizza" class="img-fluid rounded mb-2" style="height: 60px; width: 60px; object-fit: cover;">
+                                            <h6 class="fw-bold mb-1">Margherita Pizza</h6>
+                                            <small class="text-muted">Ordered 8 times</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-0 bg-light">
+                                        <div class="card-body text-center p-3">
+                                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Burger" class="img-fluid rounded mb-2" style="height: 60px; width: 60px; object-fit: cover;">
+                                            <h6 class="fw-bold mb-1">Classic Burger</h6>
+                                            <small class="text-muted">Ordered 6 times</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-0 bg-light">
+                                        <div class="card-body text-center p-3">
+                                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Salad" class="img-fluid rounded mb-2" style="height: 60px; width: 60px; object-fit: cover;">
+                                            <h6 class="fw-bold mb-1">Caesar Salad</h6>
+                                            <small class="text-muted">Ordered 4 times</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-utensils me-2"></i>TasteBite
+                    </h5>
+                    <p>Delivering delicious food with passion and quality since 2020. Your satisfaction is our priority.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="menu.html" class="text-white-50 text-decoration-none">Menu</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <p class="text-white-50 mb-1"><i class="fas fa-phone me-2"></i>(+91) 99882 11332</p>
+                    <p class="text-white-50 mb-1"><i class="fas fa-envelope me-2"></i>info123@tastebite.com</p>
+                    <p class="text-white-50"><i class="fas fa-map-marker-alt me-2"></i>Food Street, Rajkot</p>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Follow Us</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white-50"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-white-50"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-white-50"><i class="fab fa-twitter fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0 text-white-50">&copy; 2024 TasteBite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+         window.location.href = "index.html";
+    </script>
+</body>
+</html>

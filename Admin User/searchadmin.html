@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodAdmin - Search</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ===== Sidebar Styling ===== */
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1b0e07, #3b1f0f);
+      color: #f5ebe0;
+      box-shadow: 3px 0 15px rgba(0, 0, 0, 0.2);
+    }
+    .sidebar .brand-section {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+    .sidebar .brand-icon {
+      width: 50px;
+      height: 50px;
+      background: #ff6b00;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+    .sidebar .brand-icon i {
+      color: white;
+      font-size: 1.5rem;
+    }
+    .sidebar .nav-link {
+      color: rgba(245, 235, 224, 0.85);
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .sidebar .nav-link:hover {
+      background: rgba(255, 107, 0, 0.25);
+      color: #fff;
+    }
+    .sidebar .nav-link.active {
+      background: #ff6b00;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4);
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    .user-section {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .user-section .fw-bold {
+      color: #ffb98a;
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      background: #f8f4f0;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #3b1f0f;
+    }
+
+    /* ===== Search Box ===== */
+    .search-box {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== Tabs & Table ===== */
+    .nav-tabs .nav-link.active {
+      background: #ff6b00;
+      color: white;
+      border-color: #ff6b00;
+    }
+    .table th,
+    .table td {
+      vertical-align: middle;
+    }
+    .badge-status {
+      font-size: 0.85rem;
+      padding: 0.4em 0.6em;
+    }
+    .avatar-circle {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <aside class="sidebar" style="width: 250px;">
+      <div class="brand-section">
+        <div class="brand-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h5 class="fw-bold">Taste Bite</h5>
+        <small>Admin</small>
+      </div>
+
+      <nav class="py-4 flex-grow-1">
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="Homeadmin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menuadmin.html"><i class="fas fa-utensils"></i> Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutadmin.html"><i class="fas fa-info-circle"></i> About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="searchadmin.html active"><i class="fas fa-search"></i> Search</a></li>
+          <li class="nav-item"><a class="nav-link" href="accountadmin.html"><i class="fas fa-user"></i> Account</a></li>
+          <li class="nav-item"><a class="nav-link" href="signupadmin.html"><i class="fas fa-user-plus"></i> Signup</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-section">
+        <small>Logged in as</small><br />
+        <span class="fw-bold">Admin User</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+      <div class="container-fluid">
+        <h1 class="fw-bold mb-1">Search</h1>
+        <p class="text-muted mb-4">Search users, orders, and menu items</p>
+
+        <!-- Search Box -->
+        <div class="search-box mb-4">
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-white border-end-0">
+              <i class="fas fa-search text-muted"></i>
+            </span>
+            <input type="text" class="form-control border-start-0" placeholder="Search for users, orders, or menu items..." />
+            <button class="btn btn-warning px-4">Search</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4">
+          <li class="nav-item"><a class="nav-link active" href="#users">Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="#orders">Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu Items</a></li>
+        </ul>
+
+        <!-- Users Table -->
+        <div class="card border-0 shadow-sm mb-4 rounded-4">
+          <div class="card-header bg-white border-0 py-3">
+            <h5 class="fw-bold mb-0"><i class="fas fa-users text-warning me-2"></i>Search Results - Users</h5>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#001</td>
+                    <td><div class="d-flex align-items-center"><div class="avatar-circle bg-warning">JD</div><span class="ms-2">John wick</span></div></td>
+                    <td>john.wick@email.com</td>
+                    <td>+91 11123-45678</td>
+                    <td><span class="badge bg-success badge-status">Active</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-eye"></i></button><button class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>#002</td>
+                    <td><div class="d-flex align-items-center"><div class="avatar-circle bg-primary">SS</div><span class="ms-2">patel Smith</span></div></td>
+                    <td>patel.smith@email.com</td>
+                    <td>+91 1234-5678</td>
+                    <td><span class="badge bg-success badge-status">Active</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-eye"></i></button><button class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>#003</td>
+                    <td><div class="d-flex align-items-center"><div class="avatar-circle bg-danger">MJ</div><span class="ms-2">stuti sharma</span></div></td>
+                    <td>stuti@email.com</td>
+                    <td>+91 22345-6789</td>
+                    <td><span class="badge bg-warning badge-status">Pending</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-eye"></i></button><button class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td>#004</td>
+                    <td><div class="d-flex align-items-center"><div class="avatar-circle bg-success">EB</div><span class="ms-2">vickey rai/span></div></td>
+                    <td>rai@email.com</td>
+                    <td>+91 54456-7890</td>
+                    <td><span class="badge bg-success badge-status">Active</span></td>
+                    <td><button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-eye"></i></button><button class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer bg-white border-0">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted">Showing 4 of 256 results</span>
+              <nav>
+                <ul class="pagination mb-0">
+                  <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                  <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodAdmin - Menu Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* ===== Sidebar Styling ===== */
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1b0e07, #3b1f0f);
+      color: #f5ebe0;
+      box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+    }
+    .sidebar .brand-section {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+    .sidebar .brand-icon {
+      width: 50px;
+      height: 50px;
+      background: #ff6b00;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+    .sidebar .brand-icon i {
+      color: white;
+      font-size: 1.5rem;
+    }
+    .sidebar .nav-link {
+      color: rgba(245, 235, 224, 0.85);
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .sidebar .nav-link:hover {
+      background: rgba(255, 107, 0, 0.25);
+      color: #fff;
+    }
+    .sidebar .nav-link.active {
+      background: #ff6b00;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4);
+    }
+    .sidebar .nav-link i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    .user-section {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .user-section .fw-bold {
+      color: #ffb98a;
+    }
+
+    /* ===== Main Content ===== */
+    main {
+      background: #f8f4f0;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #3b1f0f;
+    }
+
+    /* ===== Header Section ===== */
+    .header-section {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-add {
+      background: linear-gradient(135deg, #ff6b00, #ff944d);
+      border: none;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .btn-add:hover {
+      background: linear-gradient(135deg, #ff944d, #ff6b00);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Menu Cards ===== */
+    .menu-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #fff;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .menu-item-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .menu-card:hover .menu-item-img {
+      transform: scale(1.05);
+    }
+    .card-body h5 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .card-body p {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.4rem 0.6rem;
+    }
+    .price {
+      color: #ff6b00;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <aside class="sidebar" style="width: 250px;">
+      <div class="brand-section">
+        <div class="brand-icon"><i class="fas fa-utensils"></i></div>
+        <h5 class="fw-bold">Taste Bite</h5>
+        <small>Admin</small>
+      </div>
+
+      <nav class="py-4 flex-grow-1">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="Homeadmin.html"><i class="fas fa-home"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="menuadmin.html active"><i class="fas fa-utensils"></i> Menu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="aboutadmin.html"><i class="fas fa-info-circle"></i> About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="searchadmin.html"><i class="fas fa-search"></i> Search</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="accountadmin.html"><i class="fas fa-user"></i> Account</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="signupadmin.html"><i class="fas fa-user-plus"></i> Signup</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="user-section">
+        <small>Logged in as</small><br>
+        <span class="fw-bold">Admin User</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+      <div class="container-fluid">
+        <div class="header-section">
+          <div>
+            <h1 class="fw-bold mb-1">Menu Management</h1>
+            <p class="text-muted mb-0">Manage and update your restaurant’s menu items</p>
+          </div>
+          <button class="btn btn-add btn-lg shadow-sm">
+            <i class="fas fa-plus me-2"></i> Add New Item
+          </button>
+        </div>
+
+        <!-- Menu Items -->
+        <div class="row g-4">
+          <!-- Item 1 -->
+          <div class="col-md-4">
+            <div class="card menu-card">
+              <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" class="menu-item-img" alt="Pizza">
+              <div class="card-body">
+                <span class="badge bg-danger mb-2">Pizza</span>
+                <h5>Margherita Pizza</h5>
+                <p>Classic Italian pizza with mozzarella & fresh basil.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="price">₹1299</span>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="col-md-4">
+            <div class="card menu-card">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" class="menu-item-img" alt="Burger">
+              <div class="card-body">
+                <span class="badge bg-success mb-2">Burger</span>
+                <h5>Classic Cheeseburger</h5>
+                <p>Melted cheddar cheese,Crisp lettuce,Ripe tomato slices,Crunchy onion rings,Dill pickles,Ketchup, mustard & mayo</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="price">₹999</span>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="col-md-4">
+            <div class="card menu-card">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400" class="menu-item-img" alt="Salad">
+              <div class="card-body">
+                <span class="badge bg-info mb-2">Salad</span>
+                <h5>Caesar Salad</h5>
+                <p>Fresh romaine lettuce with creamy Caesar dressing.</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span class="price">₹199</span>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

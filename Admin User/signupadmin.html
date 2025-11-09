@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodAdmin - Admin Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1b0e07, #3b1f0f);
+      color: #f5ebe0;
+      box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+    }
+    .sidebar .brand-section {
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+    .sidebar .brand-icon {
+      width: 50px;
+      height: 50px;
+      background: #ff6b00;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+    .sidebar .brand-icon i {
+      color: white;
+      font-size: 1.5rem;
+    }
+    .sidebar .nav-link {
+      color: rgba(245, 235, 224, 0.85);
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .sidebar .nav-link:hover {
+      background: rgba(255, 107, 0, 0.25);
+      color: #fff;
+    }
+    .sidebar .nav-link.active {
+      background: #ff6b00;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4);
+    }
+    main {
+      background: #f8f4f0;
+      min-height: 100vh;
+    }
+    .register-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+      padding: 3rem;
+      transition: all 0.3s ease;
+    }
+    .register-card:hover { transform: translateY(-3px); }
+    .register-icon {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, #ff6b00, #ff944d);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      color: #fff; font-size: 2rem;
+      margin: 0 auto 1rem auto;
+    }
+    .error-msg {
+      color: red;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="d-flex">
+    <aside class="sidebar" style="width: 250px;">
+      <div class="brand-section">
+        <div class="brand-icon"><i class="fas fa-utensils"></i></div>
+        <h5 class="fw-bold">Taste Bite</h5>
+        <small>Admin</small>
+      </div>
+      <nav class="py-4 flex-grow-1">
+        <ul class="nav flex-column">
+          <li class="nav-item"><a class="nav-link" href="homeadmin.html"><i class="fas fa-home"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="menuadmin.html"><i class="fas fa-utensils"></i> Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutadmin.html"><i class="fas fa-info-circle"></i> About</a></li>
+          <li class="nav-item"><a class="nav-link" href="searchadmin.html"><i class="fas fa-search"></i> Search</a></li>
+          <li class="nav-item"><a class="nav-link" href="accountadmin.html"><i class="fas fa-user"></i> Account</a></li>
+          <li class="nav-item"><a class="nav-link active" href="signupadmin.html"><i class="fas fa-user-plus"></i> Signup</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="flex-grow-1 p-4">
+      <div class="container-fluid">
+        <h1 class="fw-bold mb-1 text-dark">Admin Registration</h1>
+        <p class="text-muted mb-4">Create a new admin account below</p>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="register-card">
+              <div class="text-center mb-4">
+                <div class="register-icon"><i class="fas fa-user-plus"></i></div>
+                <h3 class="fw-bold">Create New Admin Account</h3>
+                <p class="text-muted">Fill in all required fields carefully</p>
+              </div>
+
+              <form id="signupForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">First Name</label>
+                    <input type="text" id="fname" class="form-control form-control-lg" placeholder="Enter first name">
+                    <div id="fnameError" class="error-msg">Only alphabets allowed.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" id="lname" class="form-control form-control-lg" placeholder="Enter last name">
+                    <div id="lnameError" class="error-msg">Only alphabets allowed.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3 mt-3">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="email" class="form-control form-control-lg" placeholder="Enter email">
+                  <div id="emailError" class="error-msg">Enter valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" id="phone" class="form-control form-control-lg" placeholder="Enter 10-digit number">
+                  <div id="phoneError" class="error-msg">Enter valid 10-digit number.</div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control form-control-lg" placeholder="Minimum 8 characters">
+                    <div id="passError" class="error-msg">Password must be at least 8 characters.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" id="confirm" class="form-control form-control-lg" placeholder="Confirm password">
+                    <div id="confirmError" class="error-msg">Passwords do not match.</div>
+                  </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-warning btn-lg">Create Admin Account</button>
+                  <button type="reset" class="btn btn-outline-secondary btn-lg">Reset Form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+      const fname = document.getElementById("fname").value.trim();
+      const lname = document.getElementById("lname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirm = document.getElementById("confirm").value.trim();
+
+      const namePattern = /^[A-Za-z]+$/;
+      const phonePattern = /^[0-9]{10}$/;
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      // Reset all errors
+      document.querySelectorAll(".error-msg").forEach(msg => msg.style.display = "none");
+
+      if (!namePattern.test(fname)) {
+        document.getElementById("fnameError").style.display = "block";
+        valid = false;
+      }
+      if (!namePattern.test(lname)) {
+        document.getElementById("lnameError").style.display = "block";
+        valid = false;
+      }
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").style.display = "block";
+        valid = false;
+      }
+      if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").style.display = "block";
+        valid = false;
+      }
+      if (password.length < 8) {
+        document.getElementById("passError").style.display = "block";
+        valid = false;
+      }
+      if (password !== confirm) {
+        document.getElementById("confirmError").style.display = "block";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Signup successful! Redirecting to Admin Home...");
+        window.location.href = "homeadmin.html";
+      } else {
+        alert("Please fix the errors before submitting!");
+      }
+    });
+  </script>
+</body>
+</html>

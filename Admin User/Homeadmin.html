@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodAdmin - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ===== Sidebar Styling ===== */
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(160deg, #1b0e07, #3b1f0f);
+            color: #f5ebe0;
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+        }
+        .sidebar .brand-section {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+        }
+        .sidebar .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: #ff6b00;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+        }
+        .sidebar .brand-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+        .sidebar .nav-link {
+            color: rgba(245, 235, 224, 0.85);
+            padding: 0.85rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .sidebar .nav-link:hover {
+            background: rgba(255, 107, 0, 0.25);
+            color: #fff;
+        }
+        .sidebar .nav-link.active {
+            background: #ff6b00;
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(255, 107, 0, 0.4);
+        }
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        .user-section {
+            padding: 1.2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .user-section .fw-bold {
+            color: #ffb98a;
+        }
+
+        /* ===== Main Content ===== */
+        main {
+            background: #f8f4f0;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #3b1f0f;
+        }
+
+        /* ===== Cards ===== */
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .stat-card.orders { background: linear-gradient(135deg, #ff6b00, #ff944d); }
+        .stat-card.revenue { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .stat-card.customers { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+        /* ===== Notifications ===== */
+        .notification-item {
+            border-left: 5px solid #ff6b00;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .notification-item h6 {
+            color: #2d2d2d;
+        }
+        .notification-item p {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .notification-item small {
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <aside class="sidebar" style="width: 250px;">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h5 class="fw-bold">Taste Bite</h5>
+                <small>Admin</small>
+            </div>
+
+<nav class="py-4 flex-grow-1">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Homeadmin.html active">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menuadmin.html">
+                            <i class="fas fa-utensils"></i> Menu
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="aboutadmin.html">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="searchadmin.html">
+                            <i class="fas fa-search"></i> Search
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="accountadmin.html">
+                            <i class="fas fa-user"></i> Account
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="signupadmin.html">
+                            <i class="fas fa-user-plus"></i> Signup
+                        </a>
+                        
+                    </li>
+                    
+                </ul>
+            </nav>
+
+
+            <div class="user-section">
+                <small>Logged in as</small><br>
+                <span class="fw-bold">Admin User</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1 p-4">
+            <div class="container-fluid">
+                <h1 class="fw-bold mb-1">Dashboard</h1>
+                <p class="text-muted mb-4">Welcome to Taste Bite</p>
+
+                <!-- Stats -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="card stat-card orders p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-white-50">Total Orders</h6>
+                                    <h2 class="fw-bold">3,034</h2>
+                                    <small><i class="fas fa-arrow-up me-1"></i>12% from last month</small>
+                                </div>
+                                <i class="fas fa-shopping-cart fs-1 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-card revenue p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-white-50">Total Revenue</h6>
+                                    <h2 class="fw-bold">₹4,56,678</h2>
+                                    <small><i class="fas fa-arrow-up me-1"></i>8% from last month</small>
+                                </div>
+                                <i class="fas fa-rupee-sign fs-1 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card stat-card customers p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-white-50">Total Customers</h6>
+                                    <h2 class="fw-bold">856</h2>
+                                    <small><i class="fas fa-arrow-up me-1"></i>15% from last month</small>
+                                </div>
+                                <i class="fas fa-users fs-1 opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="fw-bold mb-0"><i class="fas fa-bell text-warning me-2"></i>Recent Notifications</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="notification-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="fw-bold mb-1">New Order Received</h6>
+                                    <p class="mb-1">Order #1234 from John Doe - Total: ₹4599</p>
+                                    <small><i class="far fa-clock me-1"></i>2 minutes ago</small>
+                                </div>
+                                <span class="badge bg-success align-self-start">New</span>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="fw-bold mb-1">Low Stock Alert</h6>
+                                    <p class="mb-1">Margherita Pizza ingredients running low</p>
+                                    <small><i class="far fa-clock me-1"></i>1 hour ago</small>
+                                </div>
+                                <span class="badge bg-warning text-dark align-self-start">Alert</span>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="fw-bold mb-1">New Customer Registration</h6>
+                                    <p class="mb-1">Sarah Smith joined TasteBite</p>
+                                    <small><i class="far fa-clock me-1"></i>3 hours ago</small>
+                                </div>
+                                <span class="badge bg-info text-dark align-self-start">Info</span>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="fw-bold mb-1">Payment Received</h6>
+                                    <p class="mb-1">Order #1230 payment confirmed - ₹2950</p>
+                                    <small><i class="far fa-clock me-1"></i>5 hours ago</small>
+                                </div>
+                                <span class="badge bg-success align-self-start">Success</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
